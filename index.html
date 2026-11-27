@@ -719,6 +719,14 @@ header nav a:hover { color: #fff; }
 #feed-instagram .instagram-open{display:block;padding:10px 0;color:var(--gold);font-size:12px}
 #feed-instagram .instagram-post{min-width:0;overflow:hidden}
 @media(max-width:720px){#feed-instagram .instagram-frame{height:clamp(560px,175vw,750px)}}
+
+/* Instagram: molduras compactas, sem excesso de espaço branco */
+#feed-instagram .wrap{width:min(calc(100% - 2 * var(--margem-lateral,20px)),1000px)}
+#feed-instagram .instagram-post{container-type:inline-size}
+#feed-instagram .instagram-frame{height:610px;height:calc(125cqw + 205px);border-radius:4px}
+#feed-instagram .instagram-open{padding:7px 0}
+@media(max-width:1060px){#feed-instagram .wrap{max-width:680px}}
+@media(max-width:720px){#feed-instagram .wrap{max-width:340px}#feed-instagram .instagram-frame{height:610px;height:calc(125cqw + 205px)}}
 </style></head><body>
 <header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></header>
 <main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p></div></section>
