@@ -746,6 +746,10 @@ header nav a:hover { color: #fff; }
 #feed-instagram .instagram-slider-controls button{display:grid;place-items:center;padding:0;width:28px;height:28px;border:0;background:none;color:var(--gold);font-size:27px;line-height:1;cursor:pointer}
 #feed-instagram .instagram-slider-controls button:disabled{opacity:.3;cursor:default}
 @media(max-width:700px){#feed-instagram .instagram-embed{grid-auto-columns:calc((100% - 10px)/2)}}
+
+/* Instagram: introdução editorial acima do carrossel */
+#feed-instagram #instagram-section-title{margin:0 auto 12px;text-align:center;color:var(--gold);font-family:Bacalisties,cursive;font-size:clamp(30px,4vw,42px);font-weight:400;letter-spacing:0}
+#feed-instagram .instagram-section-intro{max-width:54ch;margin:0 auto 26px;text-align:center;color:var(--text);font-size:13px;line-height:1.5;text-wrap:balance}
 </style></head><body>
 <header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></header>
 <main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p></div></section>
@@ -868,8 +872,10 @@ header nav a:hover { color: #fff; }
 <iframe class="location-map" title="Mapa da UNORA Clinic, Rua Miguel de Frias, 206, Icaraí" src="https://maps.google.com/maps?q=Rua%20Miguel%20de%20Frias%2C%20206%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%2C%20RJ&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </section>
 
-<section id="feed-instagram" aria-label="Publicações do Instagram da UNORA Clinic">
+<section id="feed-instagram" aria-labelledby="instagram-section-title">
   <div class="wrap">
+    <h2 id="instagram-section-title">Acompanhe a Unora no Instagram</h2>
+    <p class="instagram-section-intro">Conteúdos sobre saúde, estética e longevidade, com um olhar individualizado para o cuidado.</p>
     <div class="instagram-embed" id="unora-posts" tabindex="0" aria-label="Carrossel de publicações">
       <div class="instagram-post">
         <iframe class="instagram-frame" title="Prévia da publicação 1 de @unoraclinic" src="https://www.instagram.com/reel/DgP8-q6NATU/embed/" loading="lazy" scrolling="no" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
