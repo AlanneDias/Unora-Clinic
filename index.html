@@ -727,6 +727,16 @@ header nav a:hover { color: #fff; }
 #feed-instagram .instagram-open{padding:7px 0}
 @media(max-width:1060px){#feed-instagram .wrap{max-width:680px}}
 @media(max-width:720px){#feed-instagram .wrap{max-width:340px}#feed-instagram .instagram-frame{height:610px;height:calc(125cqw + 205px)}}
+
+/* Instagram: apenas cinco prévias clicáveis, sem a interface externa do embed */
+#feed-instagram{padding:32px 0}
+#feed-instagram .wrap{width:min(calc(100% - 2 * var(--margem-lateral,20px)),1160px);max-width:none}
+#feed-instagram .instagram-embed{display:grid;grid-auto-flow:initial;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-columns:auto;gap:10px;overflow:visible;padding:0}
+#feed-instagram .instagram-post{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--deep);border-radius:0;container-type:normal;--post-scale:.6}
+#feed-instagram .instagram-frame{position:absolute;top:0;left:0;width:361px;height:760px;max-width:none;border:0;border-radius:0;transform-origin:top left;transform:scale(var(--post-scale)) translateY(-54px);pointer-events:none}
+#feed-instagram .instagram-post-link{position:absolute;inset:0;z-index:1;display:block}
+#feed-instagram .instagram-post-link:focus-visible{outline-offset:-3px}
+@media(max-width:700px){#feed-instagram .instagram-embed{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 10px)/2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#feed-instagram .instagram-embed::-webkit-scrollbar{display:none}}
 </style></head><body>
 <header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></header>
 <main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p></div></section>
@@ -849,32 +859,42 @@ header nav a:hover { color: #fff; }
 <iframe class="location-map" title="Mapa da UNORA Clinic, Rua Miguel de Frias, 206, Icaraí" src="https://maps.google.com/maps?q=Rua%20Miguel%20de%20Frias%2C%20206%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%2C%20RJ&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </section>
 
-<section id="feed-instagram" aria-labelledby="titulo-instagram">
+<section id="feed-instagram" aria-label="Publicações do Instagram da UNORA Clinic">
   <div class="wrap">
-    <h2 id="titulo-instagram">Acompanhe no Instagram</h2>
-    <p class="instagram-intro">Conteúdos sobre saúde, bem-estar e cuidado individualizado.</p>
-    <div class="instagram-controls"><button type="button" data-feed-direction="-1" aria-label="Publicações anteriores">‹</button><button type="button" data-feed-direction="1" aria-label="Próximas publicações">›</button></div>
-    <div class="instagram-embed" tabindex="0" aria-label="Publicações do Instagram da UNORA Clinic">
-      <div class="instagram-post"><iframe class="instagram-frame" title="Publicação de @unoraclinic no Instagram" src="https://www.instagram.com/reel/DgIOlnwhw9g/embed/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="instagram-open" href="https://www.instagram.com/reel/DgIOlnwhw9g/" target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a></div>
-      <div class="instagram-post"><iframe class="instagram-frame" title="Publicação de @unoraclinic no Instagram" src="https://www.instagram.com/reel/Dfr51iaBemH/embed/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="instagram-open" href="https://www.instagram.com/reel/Dfr51iaBemH/" target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a></div>
-      <div class="instagram-post"><iframe class="instagram-frame" title="Publicação de @unoraclinic no Instagram" src="https://www.instagram.com/p/DfpVB0yG07_/embed/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="instagram-open" href="https://www.instagram.com/p/DfpVB0yG07_/" target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a></div>
-      <div class="instagram-post"><iframe class="instagram-frame" title="Publicação de @unoraclinic no Instagram" src="https://www.instagram.com/p/DfkLdPrm7ml/embed/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="instagram-open" href="https://www.instagram.com/p/DfkLdPrm7ml/" target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a></div>
-      <div class="instagram-post"><iframe class="instagram-frame" title="Publicação de @unoraclinic no Instagram" src="https://www.instagram.com/p/DfXTf7TlL3T/embed/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="instagram-open" href="https://www.instagram.com/p/DfXTf7TlL3T/" target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a></div>
-      <div class="instagram-post"><iframe class="instagram-frame" title="Publicação de @unoraclinic no Instagram" src="https://www.instagram.com/reel/DfmwOlChnNg/embed/" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="instagram-open" href="https://www.instagram.com/reel/DfmwOlChnNg/" target="_blank" rel="noopener noreferrer">Abrir no Instagram ↗</a></div>
+    <div class="instagram-embed">
+      <div class="instagram-post">
+        <iframe class="instagram-frame" title="Prévia da publicação 1 de @unoraclinic" src="https://www.instagram.com/reel/DgIOlnwhw9g/embed/" loading="lazy" scrolling="no" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="instagram-post-link" href="https://www.instagram.com/reel/DgIOlnwhw9g/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação 1 de @unoraclinic no Instagram"><span class="sr-only">Ver publicação 1 no Instagram</span></a>
+      </div>
+      <div class="instagram-post">
+        <iframe class="instagram-frame" title="Prévia da publicação 2 de @unoraclinic" src="https://www.instagram.com/reel/Dfr51iaBemH/embed/" loading="lazy" scrolling="no" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="instagram-post-link" href="https://www.instagram.com/reel/Dfr51iaBemH/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação 2 de @unoraclinic no Instagram"><span class="sr-only">Ver publicação 2 no Instagram</span></a>
+      </div>
+      <div class="instagram-post">
+        <iframe class="instagram-frame" title="Prévia da publicação 3 de @unoraclinic" src="https://www.instagram.com/p/DfpVB0yG07_/embed/" loading="lazy" scrolling="no" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="instagram-post-link" href="https://www.instagram.com/p/DfpVB0yG07_/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação 3 de @unoraclinic no Instagram"><span class="sr-only">Ver publicação 3 no Instagram</span></a>
+      </div>
+      <div class="instagram-post">
+        <iframe class="instagram-frame" title="Prévia da publicação 4 de @unoraclinic" src="https://www.instagram.com/p/DfkLdPrm7ml/embed/" loading="lazy" scrolling="no" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="instagram-post-link" href="https://www.instagram.com/p/DfkLdPrm7ml/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação 4 de @unoraclinic no Instagram"><span class="sr-only">Ver publicação 4 no Instagram</span></a>
+      </div>
+      <div class="instagram-post">
+        <iframe class="instagram-frame" title="Prévia da publicação 5 de @unoraclinic" src="https://www.instagram.com/p/DfXTf7TlL3T/embed/" loading="lazy" scrolling="no" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="instagram-post-link" href="https://www.instagram.com/p/DfXTf7TlL3T/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação 5 de @unoraclinic no Instagram"><span class="sr-only">Ver publicação 5 no Instagram</span></a>
+      </div>
     </div>
-    <a class="text-link" href="https://www.instagram.com/unoraclinic/" target="_blank" rel="noopener noreferrer">Seguir @unoraclinic</a>
   </div>
   <script>
   (() => {
-    const section = document.getElementById('feed-instagram');
-    const carousel = section.querySelector('.instagram-embed');
-    section.querySelectorAll('[data-feed-direction]').forEach(button => {
-      button.addEventListener('click', () => {
-        const card = carousel.querySelector('.instagram-post');
-        const distance = card.getBoundingClientRect().width + 16;
-        carousel.scrollBy({left: Number(button.dataset.feedDirection) * distance, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-      });
-    });
+    const cards = document.querySelectorAll('#feed-instagram .instagram-post');
+    const resize = card => card.style.setProperty('--post-scale', card.clientWidth / 361);
+    cards.forEach(resize);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(entries => entries.forEach(entry => resize(entry.target)));
+      cards.forEach(card => observer.observe(card));
+    } else {
+      window.addEventListener('resize', () => cards.forEach(resize));
+    }
   })();
   </script>
 </section>
