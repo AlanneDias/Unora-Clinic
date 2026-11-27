@@ -702,6 +702,17 @@ header nav a:hover { color: #fff; }
 #feed-instagram .instagram-media{width:100%;max-width:540px;min-width:0;margin:0 auto;padding:22px 12px;background:var(--deep);color:var(--text);border:0;text-align:center}
 #feed-instagram iframe.instagram-media{max-width:100%!important;min-width:0!important;margin-inline:auto!important;padding:0!important}
 #feed-instagram .text-link{color:var(--gold);margin-top:20px}
+
+/* Publicações reais: carrossel de incorporações oficiais do Instagram */
+#feed-instagram .wrap{width:min(calc(100% - 2 * var(--margem-lateral,20px)),1160px)}
+#feed-instagram .instagram-controls{display:flex;justify-content:flex-end;gap:10px;margin:0 0 12px}
+#feed-instagram .instagram-controls button{width:38px;height:38px;border:1px solid #b78f5c80;background:transparent;color:var(--gold);border-radius:50%;font-size:25px;line-height:1;cursor:pointer}
+#feed-instagram .instagram-controls button:hover{background:var(--deep)}
+#feed-instagram .instagram-embed{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;width:100%;max-width:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:start;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;padding-bottom:8px}
+#feed-instagram .instagram-post{min-width:0;scroll-snap-align:start;overflow:hidden}
+#feed-instagram .instagram-post .instagram-media{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+@media(max-width:1060px){#feed-instagram .instagram-embed{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:720px){#feed-instagram .instagram-embed{grid-auto-columns:100%}}
 </style></head><body>
 <header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></header>
 <main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p></div></section>
@@ -828,16 +839,28 @@ header nav a:hover { color: #fff; }
   <div class="wrap">
     <h2 id="titulo-instagram">Acompanhe no Instagram</h2>
     <p class="instagram-intro">Conteúdos sobre saúde, bem-estar e cuidado individualizado.</p>
-    <div class="instagram-embed">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/" data-instgrm-version="14">
-        <a href="https://www.instagram.com/unoraclinic/" target="_blank" rel="noopener noreferrer">Ver publicações de @unoraclinic no Instagram</a>
-      </blockquote>
+    <div class="instagram-controls"><button type="button" data-feed-direction="-1" aria-label="Publicações anteriores">‹</button><button type="button" data-feed-direction="1" aria-label="Próximas publicações">›</button></div>
+    <div class="instagram-embed" tabindex="0" aria-label="Publicações do Instagram da UNORA Clinic">
+      <div class="instagram-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/reel/DgIOlnwhw9g/" data-instgrm-version="14"><a href="https://www.instagram.com/unoraclinic/reel/DgIOlnwhw9g/" target="_blank" rel="noopener noreferrer">Ver publicação 1 de @unoraclinic</a></blockquote></div>
+      <div class="instagram-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/reel/Dfr51iaBemH/" data-instgrm-version="14"><a href="https://www.instagram.com/unoraclinic/reel/Dfr51iaBemH/" target="_blank" rel="noopener noreferrer">Ver publicação 2 de @unoraclinic</a></blockquote></div>
+      <div class="instagram-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/p/DfpVB0yG07_/" data-instgrm-version="14"><a href="https://www.instagram.com/unoraclinic/p/DfpVB0yG07_/" target="_blank" rel="noopener noreferrer">Ver publicação 3 de @unoraclinic</a></blockquote></div>
+      <div class="instagram-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/p/DfkLdPrm7ml/" data-instgrm-version="14"><a href="https://www.instagram.com/unoraclinic/p/DfkLdPrm7ml/" target="_blank" rel="noopener noreferrer">Ver publicação 4 de @unoraclinic</a></blockquote></div>
+      <div class="instagram-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/p/DfXTf7TlL3T/" data-instgrm-version="14"><a href="https://www.instagram.com/unoraclinic/p/DfXTf7TlL3T/" target="_blank" rel="noopener noreferrer">Ver publicação 5 de @unoraclinic</a></blockquote></div>
+      <div class="instagram-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/unoraclinic/reel/DfmwOlChnNg/" data-instgrm-version="14"><a href="https://www.instagram.com/unoraclinic/reel/DfmwOlChnNg/" target="_blank" rel="noopener noreferrer">Ver publicação 6 de @unoraclinic</a></blockquote></div>
     </div>
     <a class="text-link" href="https://www.instagram.com/unoraclinic/" target="_blank" rel="noopener noreferrer">Seguir @unoraclinic</a>
   </div>
   <script>
   (() => {
     const section = document.getElementById('feed-instagram');
+    const carousel = section.querySelector('.instagram-embed');
+    section.querySelectorAll('[data-feed-direction]').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = carousel.querySelector('.instagram-post');
+        const distance = card.getBoundingClientRect().width + 16;
+        carousel.scrollBy({left: Number(button.dataset.feedDirection) * distance, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      });
+    });
     let loaded = false;
     const load = () => {
       if (loaded) return;
