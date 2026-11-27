@@ -732,8 +732,8 @@ header nav a:hover { color: #fff; }
 #feed-instagram{padding:32px 0}
 #feed-instagram .wrap{width:min(calc(100% - 2 * var(--margem-lateral,20px)),1160px);max-width:none}
 #feed-instagram .instagram-embed{display:grid;grid-auto-flow:initial;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-columns:auto;gap:10px;overflow:visible;padding:0}
-#feed-instagram .instagram-post{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--deep);border-radius:0;container-type:normal;--post-scale:.6}
-#feed-instagram .instagram-frame{position:absolute;top:0;left:0;width:361px;height:760px;max-width:none;border:0;border-radius:0;transform-origin:top left;transform:scale(var(--post-scale)) translateY(-54px);pointer-events:none}
+#feed-instagram .instagram-post{position:relative;aspect-ratio:337/394;overflow:hidden;background:var(--deep);border-radius:0;container-type:normal;--post-scale:.6}
+#feed-instagram .instagram-frame{position:absolute;top:0;left:0;width:361px;height:760px;max-width:none;border:0;border-radius:0;transform-origin:top left;transform:scale(var(--post-scale)) translate(-12px,-76px);pointer-events:none}
 #feed-instagram .instagram-post-link{position:absolute;inset:0;z-index:1;display:block}
 #feed-instagram .instagram-post-link:focus-visible{outline-offset:-3px}
 @media(max-width:700px){#feed-instagram .instagram-embed{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 10px)/2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#feed-instagram .instagram-embed::-webkit-scrollbar{display:none}}
@@ -887,7 +887,7 @@ header nav a:hover { color: #fff; }
   <script>
   (() => {
     const cards = document.querySelectorAll('#feed-instagram .instagram-post');
-    const resize = card => card.style.setProperty('--post-scale', card.clientWidth / 361);
+    const resize = card => card.style.setProperty('--post-scale', card.clientWidth / 337);
     cards.forEach(resize);
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(entries => entries.forEach(entry => resize(entry.target)));
