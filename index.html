@@ -780,6 +780,21 @@ header nav a:hover { color: #fff; }
 #servicos .section-head .tratamentos-intro{font-family:Bronova,Arial,sans-serif;font-size:var(--texto-leitura);line-height:1.55;color:var(--text);margin:0 0 16px}
 
 #servicos .tratamento-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}#servicos .tratamento-links a{color:var(--lightgold);font-size:var(--texto-apoio);text-decoration:underline;text-underline-offset:4px}
+
+/* Unora: carrossel coverflow, isolado do restante do site */
+#feed-instagram .instagram-embed{display:flex;gap:0;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px 0 28px;--card-width:clamp(180px,24vw,285px);touch-action:pan-x pan-y}
+#feed-instagram .instagram-embed::before,#feed-instagram .instagram-embed::after{content:"";flex:0 0 calc((100% - var(--card-width))/2 + 24px)}
+#feed-instagram .instagram-post{flex:0 0 var(--card-width);margin-inline:-24px;aspect-ratio:9/16;border-radius:20px;scroll-snap-align:center;transform:scale(.78);opacity:.65;transition:transform .35s ease,opacity .35s ease;z-index:1}
+#feed-instagram .instagram-post.is-near{transform:scale(.9);opacity:.88;z-index:2}
+#feed-instagram .instagram-post.is-active{transform:scale(1);opacity:1;z-index:3;box-shadow:0 12px 30px #0003}
+#feed-instagram .instagram-frame{width:361px;height:760px;transform:scale(var(--post-scale)) translate(-12px,-76px)}
+#feed-instagram .instagram-slider-controls{gap:12px;margin-top:4px}
+#feed-instagram .instagram-dots{display:flex;align-items:center;gap:7px}
+#feed-instagram .instagram-dots button{width:7px;height:7px;border-radius:8px;background:var(--gold);opacity:.35;transition:width .25s}
+#feed-instagram .instagram-dots button[aria-current=true]{width:20px;opacity:1}
+@media(max-width:700px){#feed-instagram .instagram-embed{--card-width:clamp(170px,58vw,245px)}#feed-instagram .instagram-post{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){#feed-instagram .instagram-post,#feed-instagram .instagram-dots button{transition:none}}
+
 </style></head><body>
 <header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></header>
 <main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic — clínica médica em Icaraí, Niterói"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p></div></section>
@@ -981,29 +996,51 @@ header nav a:hover { color: #fff; }
     const cards = [...track.querySelectorAll('.instagram-post')];
     const previous = section.querySelector('[data-slide="-1"]');
     const next = section.querySelector('[data-slide="1"]');
-    const resize = card => card.style.setProperty('--post-scale', card.clientWidth / 337);
-    const updateButtons = () => {
-      previous.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    const dots = document.createElement('div');
+    dots.className = 'instagram-dots';
+    previous.after(dots);
+    if (!cards.length) return;
+    let active = 0;
+    const behavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const go = (i, smooth = true) => {
+      const card = cards[Math.max(0, Math.min(cards.length - 1, i))];
+      track.scrollTo({left:track.scrollLeft + card.getBoundingClientRect().left + card.getBoundingClientRect().width/2 - track.getBoundingClientRect().left - track.clientWidth/2,behavior:smooth?behavior():'auto'});
     };
-    const refresh = () => { cards.forEach(resize); updateButtons(); };
-    refresh();
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(refresh);
-      observer.observe(track);
-    } else {
-      window.addEventListener('resize', refresh);
-    }
-    track.addEventListener('scroll', updateButtons, {passive:true});
-    section.querySelectorAll('[data-slide]').forEach(button => {
-      button.addEventListener('click', () => {
-        const step = cards[1].offsetLeft - cards[0].offsetLeft;
-        const visible = Math.max(1, Math.round(track.clientWidth / step));
-        track.scrollBy({left:Number(button.dataset.slide) * step * visible,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      });
+    const buttons = cards.map((_,i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label','Ir para publicação '+(i+1));
+      button.addEventListener('click',()=>go(i));
+      dots.append(button);
+      return button;
     });
-  })();
-  </script>
+    const update = () => {
+      const center = track.getBoundingClientRect().left + track.clientWidth/2;
+      active = cards.reduce((best,card,i)=>{
+        const distance = el => { const r=el.getBoundingClientRect(); return Math.abs(r.left+r.width/2-center); };
+        return distance(card)<distance(cards[best])?i:best;
+      },0);
+      cards.forEach((card,i)=>{
+        card.classList.toggle('is-active',i===active);
+        card.classList.toggle('is-near',Math.abs(i-active)===1);
+        buttons[i].setAttribute('aria-current',String(i===active));
+      });
+      previous.disabled=active===0;
+      next.disabled=active===cards.length-1;
+    };
+    const resize = () => {
+      cards.forEach(card=>card.style.setProperty('--post-scale',card.clientWidth/337));
+      go(active,false); update();
+    };
+    previous.addEventListener('click',()=>go(active-1));
+    next.addEventListener('click',()=>go(active+1));
+    track.addEventListener('scroll',update,{passive:true});
+    track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1));}});
+    cards.forEach((card,i)=>card.querySelector('a')?.addEventListener('click',e=>{if(i!==active){e.preventDefault();go(i);}}));
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(track);
+    else window.addEventListener('resize',resize);
+  })(); </script>
 </section>
 </main>
 <footer class="footer">
