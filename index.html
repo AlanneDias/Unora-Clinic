@@ -814,9 +814,18 @@ header nav a:hover { color: #fff; }
 #feed-instagram .instagram-post .instagram-frame{transform:scale(var(--post-scale)) translate(-54px,-55px)}
 #feed-instagram .instagram-post:has(a[href*="/p/"]) .instagram-frame{transform:scale(var(--post-scale)) translate(-23px,-76px)}
 
+
+/* Jornada do paciente: chamadas e navegação compacta */
+main section[id]{scroll-margin-top:88px}
+.hero-consulta,.faq-consulta{display:table;margin:22px auto 0;padding:10px 24px;border:1px solid rgb(232 200 150 / 50%);border-radius:99px;background:linear-gradient(135deg,rgb(226 182 118 / 38%),rgb(183 143 92 / 22%));color:#f1dcbc;text-decoration:none;font-family:Bronova,Arial,sans-serif;font-size:var(--texto-leitura);text-align:center}
+.hero-consulta:hover,.faq-consulta:hover{color:#fff;background:rgb(183 143 92 / 35%)}
+#avaliacoes #titulo-avaliacoes{font-family:Bacalisties,cursive;font-size:var(--texto-titulo);font-weight:400;color:var(--navy);margin:0 0 24px;text-align:center;line-height:1.2}
+header nav a{min-height:36px}
+@media(max-width:600px){header nav{gap:clamp(7px,2vw,13px);padding-inline:10px}header nav a{font-size:clamp(10px,2.7vw,13px)}.hero-consulta{margin-top:16px}.hero-inner{bottom:7%}#avaliacoes #titulo-avaliacoes{font-size:30px}}
+
 </style></head><body>
-<header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></nav></header>
-<main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic — clínica médica em Icaraí, Niterói"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p></div></section>
+<header><nav aria-label="Navegação principal"><a href="#clinica">Clínica</a><a href="#servicos">Serviços</a><a href="#dra-natalia">Dra. Natália</a><a href="#agendamento">Agendamento</a></nav></header>
+<main><section class="hero" id="inicio"><img src="assets/capa-idv-unora.jpg" alt="" fetchpriority="high"><div class="hero-inner"><h1><img class="hero-logo" src="assets/unora.png" alt="UNORA Clinic — clínica médica em Icaraí, Niterói"></h1><hr><p>Na Unora, saúde, metabolismo e composição corporal são cuidados de forma integrada.</p><p>Um olhar médico que considera as diferentes dimensões da saúde e compreende cada paciente em sua individualidade.</p><a class="hero-consulta" href="#agendamento">Agende sua consulta</a></div></section>
 <section class="section" id="clinica"><div class="wrap intro"><img class="symbol" src="assets/simbolo.png" alt="Símbolo Unora" loading="lazy"><div><h2 class="sr-only">Clínica médica em Icaraí, Niterói</h2><p>Em Icaraí, Niterói, a Unora Clínica nasceu com a proposta de oferecer um cuidado médico que considera o corpo em sua complexidade.</p><p>Saúde metabólica, hormônios, composição corporal e estética estão relacionados e, por isso, são compreendidos de forma integrada dentro da clínica.</p><p>Essa visão reúne conhecimento médico e proximidade em uma experiência de cuidado atenta à história, às necessidades e ao momento de vida de cada paciente.</p><p>Mais do que reunir diferentes especialidades e procedimentos, a Unora busca construir uma relação em que medicina e cuidado caminham juntos, com atenção em cada etapa.</p></div></div></section>
 <section class="section services" id="servicos"><div class="wrap"><div class="section-head"><h2>Serviços da Unora</h2><p class="tratamentos-intro">Em Icaraí, Niterói, oferecemos acompanhamento médico individualizado para saúde metabólica e hormonal, emagrecimento, lipedema, composição corporal e estética corporal, incluindo avaliação para o tratamento de celulite com GoldIncision.</p></div>
 <div class="service-cards">
@@ -843,9 +852,10 @@ header nav a:hover { color: #fff; }
 <p>Na Unora, essa visão se traduz em uma experiência em que cada paciente é ouvida, orientada e acompanhada de forma próxima, desde a primeira avaliação até os próximos passos do cuidado.</p>
 <p>Mais do que indicar um procedimento, a Dra. Natália busca compreender o que existe por trás da necessidade de cada paciente.</p>
 </div></div>
-</section><section class="avaliacoes" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
+</section>
+<section class="avaliacoes" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
   <div class="wrap">
-    <h2 id="titulo-avaliacoes" class="sr-only">Avaliações</h2>
+    <h2 id="titulo-avaliacoes">Experiências de quem confia na Unora</h2>
     <div class="avaliacoes-grid">
       <figure>
         <img class="avaliacao-foto" src="assets/avaliacao-leonicia.jpg" alt="" loading="lazy" width="52" height="52">
@@ -863,90 +873,6 @@ header nav a:hover { color: #fff; }
         <figcaption>Regina Cardoso</figcaption>
       </figure>
     </div>
-  </div>
-</section>
-<section class="section appointment" id="agendamento"><div class="wrap"><h2 id="solicitar-consulta">Agendar consulta</h2>
-<div class="consulta-formulario">
-  <p>Preencha seus dados para abrir o WhatsApp. Envie a mensagem por lá e aguarde a confirmação da equipe.</p>
-  <form aria-labelledby="solicitar-consulta">
-    <label>Seu nome
-      <input name="nome" autocomplete="name" required maxlength="100" pattern=".*\S.*">
-    </label>
-
-    <fieldset class="consulta-assuntos">
-      <legend>Sobre o que será a consulta? (opcional)</legend>
-      <div>
-        <label><input type="checkbox" name="assunto" value="Saúde e Metabolismo"> Saúde e Metabolismo</label>
-        <label><input type="checkbox" name="assunto" value="Saúde Hormonal"> Saúde Hormonal</label>
-        <label><input type="checkbox" name="assunto" value="Composição Corporal"> Composição Corporal</label>
-        <label><input type="checkbox" name="assunto" value="Estética Corporal"> Estética Corporal</label>
-        <label><input type="checkbox" name="assunto" value="Abordagens Complementares"> Abordagens Complementares</label>
-        <label><input type="checkbox" name="assunto" value="GoldIncision"> GoldIncision</label>
-        <label><input type="checkbox" name="assunto" value="Outros"> Outros</label>
-      </div>
-    </fieldset>
-    <div class="consulta-preferencia">
-      <label>Dia de preferência (opcional)
-        <input type="date" name="dia">
-      </label>
-      <label>Período de preferência
-        <select name="periodo">
-          <option>Sem preferência</option>
-          <option>Manhã</option>
-          <option>Tarde</option>
-        </select>
-      </label>
-    </div>
-    <button class="button" type="submit">Continuar para o WhatsApp</button>
-  </form>
-  <noscript><p><a href="https://wa.me/5521977210359">Fale com a clínica pelo WhatsApp</a>.</p></noscript>
-</div>
-<script>
-(() => {
-  const form = document.querySelector('#agendamento .consulta-formulario form');
-  const date = form.elements.namedItem('dia');
-  const today = new Date();
-  const localDay = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
-  date.min = localDay.toISOString().slice(0, 10);
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const name = data.get('nome').trim();
-    const day = data.get('dia');
-    const topics = data.getAll('assunto');
-    const period = data.get('periodo');
-    let message = 'Olá! Vim da Home do site da Unora. Me chamo ' + name + ' e gostaria de marcar uma consulta';
-    if (period !== 'Sem preferência') message += ' no período da ' + period.toLocaleLowerCase('pt-BR');
-    if (day) message += (period === 'Sem preferência' ? ' no dia ' : ' do dia ') + day.split('-').reverse().join('/');
-    if (topics.length) message += ' sobre ' + new Intl.ListFormat('pt-BR').format(topics);
-    const url = new URL('https://wa.me/5521977210359');
-    url.searchParams.set('text', message + '.');
-    window.location.assign(url.href);
-  });
-})();
-</script>
-</div></section>
-<section class="location" id="localizacao">
-<div class="wrap"><div class="address-card">
-<h2>Como chegar</h2>
-<p>Rua Miguel de Frias, 206<br>Sala 601<br>Icaraí - Niterói RJ</p>
-<a class="button" href="https://share.google/CITvTfryOmpvesD7T" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a>
-</div>
-<iframe class="location-map" title="Mapa da UNORA Clinic, Rua Miguel de Frias, 206, Icaraí" src="https://maps.google.com/maps?q=Rua%20Miguel%20de%20Frias%2C%20206%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%2C%20RJ&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-</section>
-
-<section class="section" id="perguntas-frequentes" aria-labelledby="titulo-perguntas">
-  <div class="wrap">
-    <h2 id="titulo-perguntas">Perguntas frequentes</h2>
-    <details><summary>Onde fica a UNORA Clinic?</summary><p>A UNORA Clinic fica na Rua Miguel de Frias, 206, sala 601, em Icaraí, Niterói, Rio de Janeiro. <a href="#localizacao">Veja como chegar.</a></p></details>
-    <details><summary>Qual é a proposta de atendimento da Unora?</summary><p>A clínica oferece um olhar médico integrado para saúde, metabolismo e composição corporal, considerando o histórico e as necessidades individuais de cada paciente. <a href="#servicos">Conheça a proposta de cuidado.</a></p></details>
-    <details><summary>Quem é a diretora clínica da Unora?</summary><p>A Dra. Natália Bandeira, médica, fundadora e diretora clínica da UNORA, possui CRM-RJ 52112779-9, conforme identificação no site. <a href="#dra-natalia">Conheça a médica.</a></p></details>
-    <details><summary>A Unora oferece acompanhamento para lipedema e emagrecimento em Niterói?</summary><p>Sim. A avaliação de composição corporal considera fatores metabólicos e hormonais, o objetivo de emagrecimento, a preservação de massa muscular e as particularidades do lipedema. O plano de cuidado depende da avaliação médica individual.</p></details>
-    <details><summary>É possível fazer avaliação hormonal durante a menopausa?</summary><p>Sim. A Unora oferece avaliação hormonal nas diferentes fases da vida da mulher, incluindo a menopausa. A necessidade de reposição hormonal é definida na consulta médica.</p></details>
-    <details><summary>Onde fazer uma avaliação para GoldIncision em Niterói?</summary><p>A UNORA Clinic, em Icaraí, oferece avaliação para tratamento de celulite com GoldIncision. A indicação da técnica é definida após consulta médica.</p></details>
-    <details><summary>Quais são os cuidados de estética corporal oferecidos na Unora?</summary><p>A clínica oferece avaliação de questões como flacidez, gordura localizada e contorno corporal. Os procedimentos dependem da indicação médica.</p></details>
-    <details><summary>Como agendar uma consulta na UNORA Clinic?</summary><p>Preencha o <a href="#agendamento">formulário de agendamento</a> ou fale pelo <a href="https://wa.me/5521977210359">WhatsApp (21) 97721-0359</a>. O horário depende da confirmação da equipe.</p></details>
   </div>
 </section>
 <section id="feed-instagram" aria-labelledby="instagram-section-title">
@@ -1024,6 +950,88 @@ header nav a:hover { color: #fff; }
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(track);
     else window.addEventListener('resize',resize);
   })(); </script>
+</section>
+<section class="section" id="perguntas-frequentes" aria-labelledby="titulo-perguntas">
+  <div class="wrap">
+    <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+    <details><summary>Onde fica a UNORA Clinic?</summary><p>A UNORA Clinic fica na Rua Miguel de Frias, 206, sala 601, em Icaraí, Niterói, Rio de Janeiro. <a href="#localizacao">Veja como chegar.</a></p></details>
+    <details><summary>Qual é a proposta de atendimento da Unora?</summary><p>A clínica oferece um olhar médico integrado para saúde, metabolismo e composição corporal, considerando o histórico e as necessidades individuais de cada paciente. <a href="#servicos">Conheça a proposta de cuidado.</a></p></details>
+    <details><summary>Quem é a diretora clínica da Unora?</summary><p>A Dra. Natália Bandeira, médica, fundadora e diretora clínica da UNORA, possui CRM-RJ 52112779-9, conforme identificação no site. <a href="#dra-natalia">Conheça a médica.</a></p></details>
+    <details><summary>A Unora oferece acompanhamento para lipedema e emagrecimento em Niterói?</summary><p>Sim. A avaliação de composição corporal considera fatores metabólicos e hormonais, o objetivo de emagrecimento, a preservação de massa muscular e as particularidades do lipedema. O plano de cuidado depende da avaliação médica individual.</p></details>
+    <details><summary>É possível fazer avaliação hormonal durante a menopausa?</summary><p>Sim. A Unora oferece avaliação hormonal nas diferentes fases da vida da mulher, incluindo a menopausa. A necessidade de reposição hormonal é definida na consulta médica.</p></details>
+    <details><summary>Onde fazer uma avaliação para GoldIncision em Niterói?</summary><p>A UNORA Clinic, em Icaraí, oferece avaliação para tratamento de celulite com GoldIncision. A indicação da técnica é definida após consulta médica.</p></details>
+    <details><summary>Quais são os cuidados de estética corporal oferecidos na Unora?</summary><p>A clínica oferece avaliação de questões como flacidez, gordura localizada e contorno corporal. Os procedimentos dependem da indicação médica.</p></details>
+    <details><summary>Como agendar uma consulta na UNORA Clinic?</summary><p>Preencha o <a href="#agendamento">formulário de agendamento</a> ou fale pelo <a href="https://wa.me/5521977210359">WhatsApp (21) 97721-0359</a>. O horário depende da confirmação da equipe.</p></details>
+  <a class="faq-consulta" href="#agendamento">Agende sua consulta</a></div></section>
+<section class="section appointment" id="agendamento"><div class="wrap"><h2 id="solicitar-consulta">Agendar consulta</h2>
+<div class="consulta-formulario">
+  <p>Preencha seus dados para abrir o WhatsApp. Envie a mensagem por lá e aguarde a confirmação da equipe.</p>
+  <form aria-labelledby="solicitar-consulta">
+    <label>Seu nome
+      <input name="nome" autocomplete="name" required maxlength="100" pattern=".*\S.*">
+    </label>
+
+    <fieldset class="consulta-assuntos">
+      <legend>Sobre o que será a consulta? (opcional)</legend>
+      <div>
+        <label><input type="checkbox" name="assunto" value="Saúde e Metabolismo"> Saúde e Metabolismo</label>
+        <label><input type="checkbox" name="assunto" value="Saúde Hormonal"> Saúde Hormonal</label>
+        <label><input type="checkbox" name="assunto" value="Composição Corporal"> Composição Corporal</label>
+        <label><input type="checkbox" name="assunto" value="Estética Corporal"> Estética Corporal</label>
+        <label><input type="checkbox" name="assunto" value="Abordagens Complementares"> Abordagens Complementares</label>
+        <label><input type="checkbox" name="assunto" value="GoldIncision"> GoldIncision</label>
+        <label><input type="checkbox" name="assunto" value="Outros"> Outros</label>
+      </div>
+    </fieldset>
+    <div class="consulta-preferencia">
+      <label>Dia de preferência (opcional)
+        <input type="date" name="dia">
+      </label>
+      <label>Período de preferência
+        <select name="periodo">
+          <option>Sem preferência</option>
+          <option>Manhã</option>
+          <option>Tarde</option>
+        </select>
+      </label>
+    </div>
+    <button class="button" type="submit">Continuar para o WhatsApp</button>
+  </form>
+  <noscript><p><a href="https://wa.me/5521977210359">Fale com a clínica pelo WhatsApp</a>.</p></noscript>
+</div>
+<script>
+(() => {
+  const form = document.querySelector('#agendamento .consulta-formulario form');
+  const date = form.elements.namedItem('dia');
+  const today = new Date();
+  const localDay = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
+  date.min = localDay.toISOString().slice(0, 10);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = data.get('nome').trim();
+    const day = data.get('dia');
+    const topics = data.getAll('assunto');
+    const period = data.get('periodo');
+    let message = 'Olá! Vim da Home do site da Unora. Me chamo ' + name + ' e gostaria de marcar uma consulta';
+    if (period !== 'Sem preferência') message += ' no período da ' + period.toLocaleLowerCase('pt-BR');
+    if (day) message += (period === 'Sem preferência' ? ' no dia ' : ' do dia ') + day.split('-').reverse().join('/');
+    if (topics.length) message += ' sobre ' + new Intl.ListFormat('pt-BR').format(topics);
+    const url = new URL('https://wa.me/5521977210359');
+    url.searchParams.set('text', message + '.');
+    window.location.assign(url.href);
+  });
+})();
+</script>
+</div></section>
+<section class="location" id="localizacao">
+<div class="wrap"><div class="address-card">
+<h2>Como chegar</h2>
+<p>Rua Miguel de Frias, 206<br>Sala 601<br>Icaraí - Niterói RJ</p>
+<a class="button" href="https://share.google/CITvTfryOmpvesD7T" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a>
+</div>
+<iframe class="location-map" title="Mapa da UNORA Clinic, Rua Miguel de Frias, 206, Icaraí" src="https://maps.google.com/maps?q=Rua%20Miguel%20de%20Frias%2C%20206%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%2C%20RJ&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 </section>
 </main>
 <footer class="footer">
